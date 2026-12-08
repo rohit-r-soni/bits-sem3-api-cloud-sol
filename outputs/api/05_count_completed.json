@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/flow_runs/count",
+    "body": {
+      "deployments": {
+        "id": {
+          "any_": [
+            "f67df8ae-c28d-45d5-b382-f90008a268cd"
+          ]
+        }
+      },
+      "flow_runs": {
+        "state": {
+          "type": {
+            "any_": [
+              "COMPLETED"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "status_code": 200,
+  "response": 8
+}

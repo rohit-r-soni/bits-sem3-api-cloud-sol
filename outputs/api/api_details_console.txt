@@ -1,0 +1,117 @@
+
+==============================================================================
+1. FLOW details  (POST /flows/filter)
+==============================================================================
+
+POST /flows/filter  ->  HTTP 200 OK  (724 ms)
+  Flow name   : telco-churn-data-pipeline
+  Flow ID     : a0d8f633-8c5b-4c31-92e0-35168a35aae4
+  Created     : 2026-12-08T17:08:04.185883Z
+
+==============================================================================
+2. DEPLOYMENT details  (GET /deployments/name/{flow}/{deployment})
+==============================================================================
+
+GET /deployments/name/telco-churn-data-pipeline/churn-eda-every-2-min  ->  HTTP 200 OK  (617 ms)
+  Deployment  : churn-eda-every-2-min
+  ID          : f67df8ae-c28d-45d5-b382-f90008a268cd
+  Status      : READY
+  Paused      : False
+  Tags        : ['bits', 'aimlczg549', 'dataops']
+  Entrypoint  : src/flow.py:churn_pipeline
+  Description : Automated pre-processing + EDA, every 2 minutes
+
+==============================================================================
+3. SCHEDULE  (GET /deployments/{id}/schedules)
+==============================================================================
+
+GET /deployments/f67df8ae-c28d-45d5-b382-f90008a268cd/schedules  ->  HTTP 200 OK  (624 ms)
+  Cron        : */2 * * * *  tz=None  active=True
+
+==============================================================================
+4. RECENT FLOW RUNS  (POST /flow_runs/filter)
+==============================================================================
+
+POST /flow_runs/filter  ->  HTTP 200 OK  (624 ms)
+  run name                state       start (UTC)                 duration(s)
+  holistic-elephant       Completed   2026-12-08T17:24:00.294318         9.21
+  delectable-aardwolf     Completed   2026-12-08T17:22:02.081099        10.82
+  innocent-vulture        Completed   2026-12-08T17:20:10.344602         8.78
+  mature-beetle           Completed   2026-12-08T17:18:08.437233        10.20
+  arrogant-millipede      Completed   2026-12-08T17:16:04.344844         7.43
+  radical-llama           Completed   2026-12-08T17:14:00.358161         8.27
+  splendid-degu           Completed   2026-12-08T17:12:10.613152         8.88
+  married-coyote          Completed   2026-12-08T17:10:00.510585         8.79
+
+==============================================================================
+5. RUN COUNTS  (POST /flow_runs/count)
+==============================================================================
+
+POST /flow_runs/count  ->  HTTP 200 OK  (634 ms)
+  COMPLETED : 8
+
+POST /flow_runs/count  ->  HTTP 200 OK  (598 ms)
+  FAILED    : 0
+
+POST /flow_runs/count  ->  HTTP 200 OK  (843 ms)
+  SCHEDULED : 61
+
+==============================================================================
+6. TASK RUNS of latest run 'holistic-elephant'  (POST /task_runs/filter)
+==============================================================================
+
+POST /task_runs/filter  ->  HTTP 200 OK  (2379 ms)
+  ingest-data-3ee                         Completed   1.05s
+  preprocess-data-356                     Completed   1.87s
+  exploratory-data-analysis-3e8           Completed   3.89s
+  publish-run-report-ee6                  Completed   0.49s
+
+==============================================================================
+7. LOGS of latest run  (POST /logs/filter)
+==============================================================================
+
+POST /logs/filter  ->  HTTP 200 OK  (952 ms)
+  17:24:01  Pipeline started
+  17:24:02  Ingested 7043 rows x 21 cols from public URL
+  17:24:02  Finished in state Completed()
+  17:24:02  Imputed 11 missing values in 'TotalCharges' with median=1397.47
+  17:24:04  Finished in state Completed()
+  17:24:06  EDA complete. Overall churn rate: 26.54%
+  17:24:08  Finished in state Completed()
+  17:24:09  Finished in state Completed()
+  17:24:09  Pipeline finished successfully
+  17:24:11  Finished in state Completed()
+
+==============================================================================
+8. ARTIFACT  (GET /artifacts/{key}/latest)
+==============================================================================
+
+GET /artifacts/pipeline-run-report/latest  ->  HTTP 200 OK  (619 ms)
+  # Telco Churn Pipeline — Run Report
+  **Run (UTC):** 2026-12-08T17:24:08+00:00 · **Duration:** 6.87s
+  
+  ## Data quality (1.3)
+  | Metric | Value |
+  |---|---|
+  | Rows × Columns | 7043 × 21 |
+  | Missing values imputed (median) | 11 |
+  | Missing after imputation | 0 |
+  | Normalized columns (Min-Max) | tenure, MonthlyCharges, TotalCharges |
+  
+  ## EDA highlights (1.4)
+  | Metric | Value |
+  |---|---|
+  | Overall churn rate | **26.54%** |
+  | Features after encoding | 40 |
+
+==============================================================================
+9. STATUS-CODE CHECKS
+==============================================================================
+
+GET /deployments/f67df8ae-c28d-45d5-b382-f90008a268cd  ->  HTTP 401 Unauthorized  (759 ms)
+
+GET /deployments/65a8459b-5f54-4a39-8a5e-9e418e902c63  ->  HTTP 404 Not Found  (978 ms)
+
+POST /flow_runs/filter  ->  HTTP 422 unknown  (599 ms)
+
+Raw JSON saved to /Users/rohit/Documents/Education/BITS MTech AIML/Sem 3/API Driven Cloud Native Solutions/assignment1/outputs/api

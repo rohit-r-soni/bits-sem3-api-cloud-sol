@@ -1,0 +1,356 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/logs/filter",
+    "body": {
+      "logs": {
+        "flow_run_id": {
+          "any_": [
+            "06b18397-5552-7b67-8000-56fed34038ae"
+          ]
+        }
+      },
+      "sort": "TIMESTAMP_ASC",
+      "limit": 200
+    }
+  },
+  "status_code": 200,
+  "response": [
+    {
+      "id": "01a256af-1465-7c71-8fc1-9eae4f84b4bc",
+      "created": "2026-12-08T17:24:04.325975Z",
+      "updated": "2026-12-08T17:24:04.325975Z",
+      "name": "prefect.flow_runs",
+      "level": 20,
+      "message": "Beginning flow run 'holistic-elephant' for flow 'telco-churn-data-pipeline'",
+      "timestamp": "2026-12-08T17:24:01.825496Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": null,
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1465-7c71-8fc1-9eb6273672b3",
+      "created": "2026-12-08T17:24:04.325984Z",
+      "updated": "2026-12-08T17:24:04.325984Z",
+      "name": "prefect.flow_runs",
+      "level": 20,
+      "message": "Pipeline started",
+      "timestamp": "2026-12-08T17:24:01.841498Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": null,
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1465-7c71-8fc1-9ec83e1328e6",
+      "created": "2026-12-08T17:24:04.325989Z",
+      "updated": "2026-12-08T17:24:04.325989Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Ingested 7043 rows x 21 cols from public URL",
+      "timestamp": "2026-12-08T17:24:02.922587Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0ad0-70a7-a4f5-47ffb01a65da",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1465-7c71-8fc1-9ed388a29c4e",
+      "created": "2026-12-08T17:24:04.325995Z",
+      "updated": "2026-12-08T17:24:04.325995Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Columns: ['customerID', 'gender', 'SeniorCitizen', 'Partner', 'Dependents', 'tenure', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod', 'MonthlyCharges', 'TotalCharges', 'Churn']",
+      "timestamp": "2026-12-08T17:24:02.924228Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0ad0-70a7-a4f5-47ffb01a65da",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1466-7e83-a48c-34e86a17f99d",
+      "created": "2026-12-08T17:24:04.326043Z",
+      "updated": "2026-12-08T17:24:04.326043Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Finished in state Completed()",
+      "timestamp": "2026-12-08T17:24:02.927020Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0ad0-70a7-a4f5-47ffb01a65da",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1466-7e83-a48c-34fc0784459f",
+      "created": "2026-12-08T17:24:04.326049Z",
+      "updated": "2026-12-08T17:24:04.326049Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Data types (raw):\n                    dtype\ncustomerID            str\ngender                str\nSeniorCitizen       int64\nPartner               str\nDependents            str\ntenure              int64\nPhoneService          str\nMultipleLines         str\nInternetService       str\nOnlineSecurity        str\nOnlineBackup          str\nDeviceProtection      str\nTechSupport           str\nStreamingTV           str\nStreamingMovies       str\nContract              str\nPaperlessBilling      str\nPaymentMethod         str\nMonthlyCharges    float64\nTotalCharges          str\nChurn                 str",
+      "timestamp": "2026-12-08T17:24:02.933536Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0eef-77ec-9d8f-ec1c54a69dcb",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1466-7e83-a48c-35069826664d",
+      "created": "2026-12-08T17:24:04.326057Z",
+      "updated": "2026-12-08T17:24:04.326057Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Missing values before imputation: 11 cells",
+      "timestamp": "2026-12-08T17:24:02.944061Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0eef-77ec-9d8f-ec1c54a69dcb",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1466-7e83-a48c-35119b33d426",
+      "created": "2026-12-08T17:24:04.326061Z",
+      "updated": "2026-12-08T17:24:04.326061Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "\n              missing    pct\nTotalCharges       11  0.156",
+      "timestamp": "2026-12-08T17:24:02.944893Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0eef-77ec-9d8f-ec1c54a69dcb",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1466-7e83-a48c-352e90f6e12a",
+      "created": "2026-12-08T17:24:04.326066Z",
+      "updated": "2026-12-08T17:24:04.326066Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Imputed 11 missing values in 'TotalCharges' with median=1397.47",
+      "timestamp": "2026-12-08T17:24:02.946277Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0eef-77ec-9d8f-ec1c54a69dcb",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1466-7e83-a48c-3533516f3506",
+      "created": "2026-12-08T17:24:04.326071Z",
+      "updated": "2026-12-08T17:24:04.326071Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Missing values after imputation: 0",
+      "timestamp": "2026-12-08T17:24:02.949195Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0eef-77ec-9d8f-ec1c54a69dcb",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1466-7e83-a48c-35481709e3ec",
+      "created": "2026-12-08T17:24:04.326075Z",
+      "updated": "2026-12-08T17:24:04.326075Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Summary statistics (numeric):\n                 count     mean      std    min     25%      50%      75%      max\ntenure          7043.0    32.37    24.56   0.00    9.00    29.00    55.00    72.00\nMonthlyCharges  7043.0    64.76    30.09  18.25   35.50    70.35    89.85   118.75\nTotalCharges    7043.0  2281.92  2265.27  18.80  402.22  1397.48  3786.60  8684.80",
+      "timestamp": "2026-12-08T17:24:02.965786Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0eef-77ec-9d8f-ec1c54a69dcb",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1466-7e83-a48c-355c2593d59b",
+      "created": "2026-12-08T17:24:04.326081Z",
+      "updated": "2026-12-08T17:24:04.326081Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Min-Max normalized numeric columns: ['tenure', 'MonthlyCharges', 'TotalCharges']",
+      "timestamp": "2026-12-08T17:24:02.985441Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0eef-77ec-9d8f-ec1c54a69dcb",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-1466-7e83-a48c-35626fff34e4",
+      "created": "2026-12-08T17:24:04.326090Z",
+      "updated": "2026-12-08T17:24:04.326090Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Pre-processing complete: 7043 rows, 21 cols",
+      "timestamp": "2026-12-08T17:24:02.985791Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0eef-77ec-9d8f-ec1c54a69dcb",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2250-7ae2-99ed-94bca267d8d1",
+      "created": "2026-12-08T17:24:07.888742Z",
+      "updated": "2026-12-08T17:24:07.888742Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Finished in state Completed()",
+      "timestamp": "2026-12-08T17:24:04.805042Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-0eef-77ec-9d8f-ec1c54a69dcb",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2250-7ae2-99ed-94c691f1304d",
+      "created": "2026-12-08T17:24:07.888753Z",
+      "updated": "2026-12-08T17:24:07.888753Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Pearson correlation (numeric):\n                tenure  MonthlyCharges  TotalCharges\ntenure           1.000           0.248         0.825\nMonthlyCharges   0.248           1.000         0.651\nTotalCharges     0.825           0.651         1.000",
+      "timestamp": "2026-12-08T17:24:04.818724Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-1649-74db-a16c-a3495d924014",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2250-7ae2-99ed-94d943639670",
+      "created": "2026-12-08T17:24:07.888758Z",
+      "updated": "2026-12-08T17:24:07.888758Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Numeric vs Churn (point-biserial):\n       feature  point_biserial_r       p_value\n        tenure            -0.352 7.999058e-205\n  TotalCharges            -0.199  7.508609e-64\nMonthlyCharges             0.193  2.706646e-60",
+      "timestamp": "2026-12-08T17:24:04.827146Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-1649-74db-a16c-a3495d924014",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2250-7ae2-99ed-94e53a1cb6af",
+      "created": "2026-12-08T17:24:07.888762Z",
+      "updated": "2026-12-08T17:24:07.888762Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Categorical vs Churn (Cram\u00e9r's V):\n         feature  cramers_v  chi2_p_value\n        Contract      0.410 5.863038e-258\n  OnlineSecurity      0.347 2.661150e-185\n     TechSupport      0.343 1.443084e-180\n InternetService      0.322 9.571788e-160\n   PaymentMethod      0.303 3.682355e-140\n    OnlineBackup      0.292 2.079759e-131\nDeviceProtection      0.281 5.505219e-122\n     StreamingTV      0.230  5.528994e-82\n StreamingMovies      0.230  2.667757e-82\nPaperlessBilling      0.191  4.073355e-58",
+      "timestamp": "2026-12-08T17:24:04.876298Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-1649-74db-a16c-a3495d924014",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2250-7ae2-99ed-94f1285f7012",
+      "created": "2026-12-08T17:24:07.888768Z",
+      "updated": "2026-12-08T17:24:07.888768Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Churn rate by tenure bin:\n            churn_rate_pct\ntenure_bin                \n0-12m                47.44\n13-24m               28.71\n25-48m               20.39\n49-72m                9.51",
+      "timestamp": "2026-12-08T17:24:04.880130Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-1649-74db-a16c-a3495d924014",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2250-7ae2-99ed-9505f4c3b00e",
+      "created": "2026-12-08T17:24:07.888774Z",
+      "updated": "2026-12-08T17:24:07.888774Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Churn rate by monthly-charges bin:\n                     churn_rate_pct\nmonthly_charges_bin                \nLow                           11.24\nMedium                        24.58\nHigh                          37.51\nVery High                     32.88",
+      "timestamp": "2026-12-08T17:24:04.880651Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-1649-74db-a16c-a3495d924014",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2250-7ae2-99ed-951e16e6552e",
+      "created": "2026-12-08T17:24:07.888779Z",
+      "updated": "2026-12-08T17:24:07.888779Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Label-encoded 6 binary cols, one-hot encoded 10 cols -> 40 features",
+      "timestamp": "2026-12-08T17:24:04.897032Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-1649-74db-a16c-a3495d924014",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2250-7ae2-99ed-952dba98a534",
+      "created": "2026-12-08T17:24:07.888783Z",
+      "updated": "2026-12-08T17:24:07.888783Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Top 10 features (Random Forest):\n                       feature  rf_importance  mutual_info\n                        tenure         0.1496       0.0728\n       Contract_Month-to-month         0.1401       0.0887\n                  TotalCharges         0.1150       0.0440\n                MonthlyCharges         0.0679       0.0468\n                TechSupport_No         0.0667       0.0609\n   InternetService_Fiber optic         0.0558       0.0498\n             OnlineSecurity_No         0.0537       0.0638\nPaymentMethod_Electronic check         0.0465       0.0430\n             Contract_Two year         0.0438       0.0545\n           InternetService_DSL         0.0239       0.0058",
+      "timestamp": "2026-12-08T17:24:05.461321Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-1649-74db-a16c-a3495d924014",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2250-7ae2-99ed-953d326a1871",
+      "created": "2026-12-08T17:24:07.888788Z",
+      "updated": "2026-12-08T17:24:07.888788Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Saved 10 plots to /Users/rohit/Documents/Education/BITS MTech AIML/Sem 3/API Driven Cloud Native Solutions/assignment1/outputs/plots",
+      "timestamp": "2026-12-08T17:24:06.366689Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-1649-74db-a16c-a3495d924014",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2250-7ae2-99ed-9543fc3ae8cf",
+      "created": "2026-12-08T17:24:07.888793Z",
+      "updated": "2026-12-08T17:24:07.888793Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "EDA complete. Overall churn rate: 26.54%",
+      "timestamp": "2026-12-08T17:24:06.367141Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-1649-74db-a16c-a3495d924014",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2bba-73b0-914d-938f7e1de2a9",
+      "created": "2026-12-08T17:24:10.298885Z",
+      "updated": "2026-12-08T17:24:10.298885Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Finished in state Completed()",
+      "timestamp": "2026-12-08T17:24:08.706464Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-1649-74db-a16c-a3495d924014",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2bba-73b0-914d-939b79355dfa",
+      "created": "2026-12-08T17:24:10.298895Z",
+      "updated": "2026-12-08T17:24:10.298895Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Run summary: {'run_at_utc': '2026-12-08T17:24:08+00:00', 'rows': 7043, 'columns': 21, 'missing_imputed': 11, 'churn_rate_pct': 26.54, 'encoded_features': 40, 'top_feature': 'tenure', 'plots_generated': 10, 'duration_sec': 6.87}",
+      "timestamp": "2026-12-08T17:24:09.195279Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-2586-7c5c-8e2b-ac84096e53e1",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2bba-73b0-914d-93a9d89f8e48",
+      "created": "2026-12-08T17:24:10.298904Z",
+      "updated": "2026-12-08T17:24:10.298904Z",
+      "name": "prefect.task_runs",
+      "level": 20,
+      "message": "Finished in state Completed()",
+      "timestamp": "2026-12-08T17:24:09.202380Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": "01a256af-2586-7c5c-8e2b-ac84096e53e1",
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-2bba-73b0-914d-93bf85e4c0e3",
+      "created": "2026-12-08T17:24:10.298910Z",
+      "updated": "2026-12-08T17:24:10.298910Z",
+      "name": "prefect.flow_runs",
+      "level": 20,
+      "message": "Pipeline finished successfully",
+      "timestamp": "2026-12-08T17:24:09.203869Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": null,
+      "worker_id": null
+    },
+    {
+      "id": "01a256af-3588-7c41-acba-a1096f44af8c",
+      "created": "2026-12-08T17:24:12.808847Z",
+      "updated": "2026-12-08T17:24:12.808847Z",
+      "name": "prefect.flow_runs",
+      "level": 20,
+      "message": "Finished in state Completed()",
+      "timestamp": "2026-12-08T17:24:11.104474Z",
+      "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+      "task_run_id": null,
+      "worker_id": null
+    }
+  ]
+}

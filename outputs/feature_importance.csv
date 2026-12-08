@@ -1,0 +1,41 @@
+feature,rf_importance,mutual_info
+tenure,0.1496,0.0728
+Contract_Month-to-month,0.1401,0.0887
+TotalCharges,0.115,0.044
+MonthlyCharges,0.0679,0.0468
+TechSupport_No,0.0667,0.0609
+InternetService_Fiber optic,0.0558,0.0498
+OnlineSecurity_No,0.0537,0.0638
+PaymentMethod_Electronic check,0.0465,0.043
+Contract_Two year,0.0438,0.0545
+InternetService_DSL,0.0239,0.0058
+Contract_One year,0.0236,0.0221
+OnlineBackup_No,0.0164,0.0432
+OnlineSecurity_Yes,0.016,0.0119
+DeviceProtection_No,0.0123,0.0308
+PaperlessBilling,0.0121,0.0182
+TechSupport_Yes,0.0115,0.015
+DeviceProtection_No internet service,0.0089,0.0351
+SeniorCitizen,0.0085,0.0089
+OnlineBackup_Yes,0.0076,0.0046
+TechSupport_No internet service,0.0072,0.0315
+OnlineSecurity_No internet service,0.0071,0.0307
+gender,0.0071,0.003
+Dependents,0.0069,0.0063
+MultipleLines_No,0.0068,0.0
+MultipleLines_Yes,0.0065,0.0004
+StreamingTV_Yes,0.0065,0.0085
+PaymentMethod_Credit card (automatic),0.0063,0.019
+StreamingMovies_Yes,0.0063,0.0058
+Partner,0.0062,0.0048
+StreamingTV_No internet service,0.0061,0.0317
+OnlineBackup_No internet service,0.0061,0.035
+StreamingMovies_No,0.0058,0.0069
+PaymentMethod_Bank transfer (automatic),0.0055,0.0004
+StreamingTV_No,0.0053,0.0036
+StreamingMovies_No internet service,0.0053,0.029
+DeviceProtection_Yes,0.005,0.0
+PaymentMethod_Mailed check,0.0049,0.0082
+InternetService_No,0.0036,0.0247
+PhoneService,0.0029,0.0
+MultipleLines_No phone service,0.0028,0.0021

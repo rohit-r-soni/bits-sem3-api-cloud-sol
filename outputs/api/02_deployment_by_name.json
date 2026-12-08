@@ -1,0 +1,97 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/deployments/name/telco-churn-data-pipeline/churn-eda-every-2-min",
+    "body": null
+  },
+  "status_code": 200,
+  "response": {
+    "id": "f67df8ae-c28d-45d5-b382-f90008a268cd",
+    "created": "2026-12-08T17:08:05.098651Z",
+    "updated": "2026-12-08T17:08:09.916152Z",
+    "infra_overrides": {},
+    "name": "churn-eda-every-2-min",
+    "version_id": "06b18397-5182-79d4-8000-7285ae6e5a39",
+    "version": "ebc1eb030c330419e0e8e84524def489",
+    "version_info": {
+      "type": "prefect:simple",
+      "version": "ebc1eb030c330419e0e8e84524def489"
+    },
+    "branch": null,
+    "root": null,
+    "base": null,
+    "description": "Automated pre-processing + EDA, every 2 minutes",
+    "flow_id": "a0d8f633-8c5b-4c31-92e0-35168a35aae4",
+    "schedule": {
+      "cron": "*/2 * * * *",
+      "timezone": null,
+      "day_or": true
+    },
+    "is_schedule_active": true,
+    "paused": false,
+    "disabled": false,
+    "pending_claim": null,
+    "schedules": [
+      {
+        "id": "dd3ce27c-6ecc-4d02-bd1d-e71ddfa87cfc",
+        "created": "2026-12-08T17:08:05.168529Z",
+        "updated": "2026-12-08T17:22:05.126705Z",
+        "deployment_id": "f67df8ae-c28d-45d5-b382-f90008a268cd",
+        "schedule": {
+          "cron": "*/2 * * * *",
+          "timezone": null,
+          "day_or": true
+        },
+        "active": true,
+        "last_scheduled_at": "2026-12-08T17:22:05.258028Z",
+        "soonest_scheduled_run": "2026-12-08T17:24:00Z",
+        "latest_scheduled_run": "2026-12-08T19:24:00Z",
+        "max_active_runs": null,
+        "max_scheduled_runs": null,
+        "catchup": false,
+        "parameters": {},
+        "slug": null
+      }
+    ],
+    "concurrency_limit": null,
+    "global_concurrency_limit": null,
+    "concurrency_options": null,
+    "job_variables": {},
+    "parameters": {},
+    "tags": [
+      "bits",
+      "aimlczg549",
+      "dataops"
+    ],
+    "labels": {
+      "prefect.flow.id": "a0d8f633-8c5b-4c31-92e0-35168a35aae4"
+    },
+    "work_queue_name": null,
+    "work_queue_id": null,
+    "last_polled": "2026-12-08T17:24:12.430049Z",
+    "parameter_openapi_schema": {
+      "type": "object",
+      "title": "Parameters",
+      "properties": {}
+    },
+    "path": ".",
+    "pull_steps": [],
+    "entrypoint": "src/flow.py:churn_pipeline",
+    "manifest_path": null,
+    "storage_document_id": null,
+    "infrastructure_document_id": null,
+    "created_by": {
+      "id": "48a2546a-2a3c-4316-84ec-fbd7a31476c7",
+      "type": "USER",
+      "display_value": "kappa5-inoue"
+    },
+    "updated_by": {
+      "id": "48a2546a-2a3c-4316-84ec-fbd7a31476c7",
+      "type": "USER",
+      "display_value": "kappa5-inoue"
+    },
+    "work_pool_name": null,
+    "status": "READY",
+    "enforce_parameter_schema": true
+  }
+}

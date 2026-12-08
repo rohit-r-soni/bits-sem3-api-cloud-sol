@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/artifacts/pipeline-run-report/latest",
+    "body": null
+  },
+  "status_code": 200,
+  "response": {
+    "id": "d4b0fbd4-c163-4e5c-a934-3d5cf8e57e67",
+    "created": "2026-12-08T17:10:08.833907Z",
+    "updated": "2026-12-08T17:24:09.028594Z",
+    "key": "pipeline-run-report",
+    "latest_id": "888bc555-cbf6-47dc-a0b4-1024db72cb7c",
+    "type": "markdown",
+    "description": "Per-run pipeline summary",
+    "data": "# Telco Churn Pipeline \u2014 Run Report\n**Run (UTC):** 2026-12-08T17:24:08+00:00 \u00b7 **Duration:** 6.87s\n\n## Data quality (1.3)\n| Metric | Value |\n|---|---|\n| Rows \u00d7 Columns | 7043 \u00d7 21 |\n| Missing values imputed (median) | 11 |\n| Missing after imputation | 0 |\n| Normalized columns (Min-Max) | tenure, MonthlyCharges, TotalCharges |\n\n## EDA highlights (1.4)\n| Metric | Value |\n|---|---|\n| Overall churn rate | **26.54%** |\n| Features after encoding | 40 |\n| Top feature (Random Forest) | `tenure` |\n| Plots generated | 10 |\n\n### Churn rate by tenure bin\n| Tenure | Churn % |\n|---|---|\n| 0-12m | 47.44 |\n| 13-24m | 28.71 |\n| 25-48m | 20.39 |\n| 49-72m | 9.51 |\n\n### Strongest categorical drivers (Cram\u00e9r's V)\n| Feature | V |\n|---|---|\n| Contract | 0.41 |\n| OnlineSecurity | 0.347 |\n| TechSupport | 0.343 |\n| InternetService | 0.322 |\n| PaymentMethod | 0.303 |",
+    "metadata_": null,
+    "flow_run_id": "06b18397-5552-7b67-8000-56fed34038ae",
+    "task_run_id": "01a256af-2586-7c5c-8e2b-ac84096e53e1"
+  }
+}

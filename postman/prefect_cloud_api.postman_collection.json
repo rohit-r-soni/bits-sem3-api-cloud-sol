@@ -1,0 +1,566 @@
+{
+  "info": {
+    "name": "Prefect Cloud API - Telco Churn Pipeline (AIMLCZG549 A1)",
+    "description": "Built-in Prefect Cloud REST API calls to retrieve application details: flow, deployment, schedule, runs, tasks, logs, artifacts. Set accountId, workspaceId and apiKey in the collection variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.prefect.cloud/api"
+    },
+    {
+      "key": "accountId",
+      "value": "1380ef37-4949-4d91-b133-53bce19da3dd"
+    },
+    {
+      "key": "workspaceId",
+      "value": "77bc1d84-7949-4fee-af52-bb5b3cd189c0"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "flowName",
+      "value": "telco-churn-data-pipeline"
+    },
+    {
+      "key": "deploymentName",
+      "value": "churn-eda-every-2-min"
+    },
+    {
+      "key": "flowId",
+      "value": ""
+    },
+    {
+      "key": "deploymentId",
+      "value": ""
+    },
+    {
+      "key": "flowRunId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Get Flow (filter by name)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/flows/filter",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "flows",
+            "filter"
+          ]
+        },
+        "description": "Application detail #1: the flow (pipeline) registered in Prefect Cloud.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"flows\": {\n    \"name\": {\n      \"any_\": [\n        \"{{flowName}}\"\n      ]\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response time < 15000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "const d = pm.response.json();",
+              "pm.test(\"Flow found\", () => pm.expect(d[0].name).to.eql(pm.collectionVariables.get(\"flowName\")));",
+              "pm.collectionVariables.set(\"flowId\", d[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Get Deployment by name",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/deployments/name/{{flowName}}/{{deploymentName}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "deployments",
+            "name",
+            "{{flowName}}",
+            "{{deploymentName}}"
+          ]
+        },
+        "description": "Application detail #2: deployment (status, tags, entrypoint, work pool)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response time < 15000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "const d = pm.response.json();",
+              "pm.test(\"Deployment is READY and not paused\", () => { pm.expect(d.status).to.eql(\"READY\"); pm.expect(d.paused).to.eql(false); });",
+              "pm.collectionVariables.set(\"deploymentId\", d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Get Deployment Schedules",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/deployments/{{deploymentId}}/schedules",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "deployments",
+            "{{deploymentId}}",
+            "schedules"
+          ]
+        },
+        "description": "Application detail #3: schedule (cron */2 * * * *)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response time < 15000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "const d = pm.response.json();",
+              "pm.test(\"Runs every 2 minutes\", () => pm.expect(d[0].schedule.cron).to.eql(\"*/2 * * * *\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 List Recent Flow Runs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/flow_runs/filter",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "flow_runs",
+            "filter"
+          ]
+        },
+        "description": "Application detail #4: run history (state, start time, duration).",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deployments\": {\n    \"id\": {\n      \"any_\": [\n        \"{{deploymentId}}\"\n      ]\n    }\n  },\n  \"flow_runs\": {\n    \"state\": {\n      \"type\": {\n        \"any_\": [\n          \"COMPLETED\",\n          \"FAILED\",\n          \"CRASHED\",\n          \"RUNNING\"\n        ]\n      }\n    }\n  },\n  \"sort\": \"START_TIME_DESC\",\n  \"limit\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response time < 15000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "const d = pm.response.json();",
+              "pm.test(\"At least one run\", () => pm.expect(d.length).to.be.above(0));",
+              "pm.collectionVariables.set(\"flowRunId\", d[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Count Completed Runs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/flow_runs/count",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "flow_runs",
+            "count"
+          ]
+        },
+        "description": "Application detail #5: number of successful runs.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deployments\": {\n    \"id\": {\n      \"any_\": [\n        \"{{deploymentId}}\"\n      ]\n    }\n  },\n  \"flow_runs\": {\n    \"state\": {\n      \"type\": {\n        \"any_\": [\n          \"COMPLETED\"\n        ]\n      }\n    }\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response time < 15000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"Count is a number\", () => pm.expect(pm.response.json()).to.be.a(\"number\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Task Runs of Latest Flow Run",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/task_runs/filter",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "task_runs",
+            "filter"
+          ]
+        },
+        "description": "Application detail #6: tasks (ingest, preprocess, EDA, report) and their states.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"flow_runs\": {\n    \"id\": {\n      \"any_\": [\n        \"{{flowRunId}}\"\n      ]\n    }\n  },\n  \"sort\": \"EXPECTED_START_TIME_ASC\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response time < 15000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"4 pipeline tasks\", () => pm.expect(pm.response.json().length).to.eql(4));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Logs of Latest Flow Run",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/logs/filter",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "logs",
+            "filter"
+          ]
+        },
+        "description": "Application detail #7: activity logs of a run.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"logs\": {\n    \"flow_run_id\": {\n      \"any_\": [\n        \"{{flowRunId}}\"\n      ]\n    }\n  },\n  \"sort\": \"TIMESTAMP_ASC\",\n  \"limit\": 50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response time < 15000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"Logs returned\", () => pm.expect(pm.response.json().length).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Latest Run Report Artifact",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/artifacts/pipeline-run-report/latest",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "artifacts",
+            "pipeline-run-report",
+            "latest"
+          ]
+        },
+        "description": "Application detail #8: latest EDA run report published by the pipeline."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response time < 15000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(15000));",
+              "pm.test(\"Markdown artifact\", () => pm.expect(pm.response.json().type).to.eql(\"markdown\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 [Negative] Invalid API key -> 401",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/deployments/{{deploymentId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "deployments",
+            "{{deploymentId}}"
+          ]
+        },
+        "description": "Verifies authentication is enforced.",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "pnu_invalid_key",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 [Negative] Unknown deployment -> 404",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/deployments/00000000-0000-0000-0000-000000000000",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "deployments",
+            "00000000-0000-0000-0000-000000000000"
+          ]
+        },
+        "description": "Verifies correct handling of a missing resource."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 [Negative] Invalid body -> 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/accounts/{{accountId}}/workspaces/{{workspaceId}}/flow_runs/filter",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "accounts",
+            "{{accountId}}",
+            "workspaces",
+            "{{workspaceId}}",
+            "flow_runs",
+            "filter"
+          ]
+        },
+        "description": "Verifies request validation.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": \"not-a-number\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 422\", () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node (report builder)
+tools/node_modules/
+tools/data.json
+
+# Runtime logs (contain workspace URLs)
+logs/
+
+# Secrets — never commit
+.env
+*.key
+.prefect_api_key
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+~$*.docx

@@ -1,0 +1,11 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/deployments/f67df8ae-c28d-45d5-b382-f90008a268cd",
+    "body": null
+  },
+  "status_code": 401,
+  "response": {
+    "detail": "Unauthorized"
+  }
+}
